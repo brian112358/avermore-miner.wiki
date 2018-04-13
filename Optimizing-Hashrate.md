@@ -1,0 +1,21 @@
+Once you get sgminer stable, there are a few things you can try to increase your hashrate. The best way to tune your system is by trial and error. Start from a stable configuration, and add these settings one by one; if at any point your system becomes unstable (or the setting doesn't help your hashrate), then revert to the previous best config. Keep on mind that the hashrate of x16r varies a lot based on the particular algo order of the current block; you'll want to let your miner sit for at least ten minutes to get a (very) rough hashrate estimate.
+
+Instead, you can add the `--benchmark` flag to the arguments to use a fixed algo order (running each algo once) so that hashrates are more stable. This is very useful for tuning settings to optimize your hashrate.
+
+### Setting xIntensity
+
+The very first setting you should try tuning is the xIntensity. You can do so by changing the `-X 256` argument in the `sgminer` line of your `.bat` or `.sh` file. Typically, you want to increment the intensity slowly (by multiples of 64) until your hashrate no longer increases. Typically, the optimal intensity will be in the 128-1024 range. You can tell when the xIntensity is too high when the hashrate starts to fluctuate quickly even when in `--benchmark` mode.
+
+### Multiple CPU Threads per GPU
+
+Adding `-g 2` to the `sgminer` line will tell Avermore to use two CPU threads per GPU. This may increase your hashrate if your CPU is powerful enough to handle `2 * NUM_GPUS` threads. You may need to lower the intensity to get this setting to work. Note that this method may not work for all systems; it can actually cause sgminer to crash or become unstable if your CPU cannot handle the extra threads.
+
+### Tweaking BIOS
+
+x16r and x16s use core a lot more than memory (i.e. opposite of ETH). Thus, if you've previously flashed an ETH BIOS tweak to your AMD card, you will want to revert to stock BIOS settings.
+
+Once you're at stock settings, you can try (slightly) increasing the core speed, and decreasing the memory speed.
+
+### Check your drivers
+
+Some people have reported getting better hashrates on the [August 23 Blockchain](https://support.amd.com/en-us/kb-articles/Pages/Radeon-Software-Crimson-ReLive-Edition-Beta-for-Blockchain-Compute-Release-Notes.aspx) drivers over the regular gaming/video-optimized drivers. Consider testing them out if you haven't already.
