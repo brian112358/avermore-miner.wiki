@@ -2,7 +2,6 @@ As of right now, Avermore is not yet on HiveOS. However, you can replace my old 
 
 ```
 wget https://github.com/brian112358/avermore-miner/releases/download/v1.0/avermore-v1.0-linux.zip
-
 unzip avermore-v1.0-linux.zip
 cp avermore-linux/sgminer /hive/sgminer/x16r/avermore-1.0
 rm /hive/sgminer/x16r/sgminer
