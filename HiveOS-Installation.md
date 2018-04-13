@@ -1,0 +1,11 @@
+As of right now, Avermore is not yet on HiveOS. However, you can replace my old `sgminer-brian112358-x16r-v0.4.0` miner with the new (and improved) Avermore with the following commands:
+
+```
+wget https://github.com/brian112358/avermore-miner/releases/download/v1.0/avermore-v1.0-linux.zip
+
+unzip avermore-v1.0-linux.zip
+cp avermore-linux/sgminer /hive/sgminer/x16r/avermore-1.0
+rm /hive/sgminer/x16r/sgminer
+ln -s /hive/sgminer/x16r/avermore-1.0 /hive/sgminer/x16r/sgminer
+cp -R avermore-linux/kernel /hive/sgminer/x16r
+```
