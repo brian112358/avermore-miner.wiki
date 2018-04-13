@@ -1,6 +1,6 @@
 # Download and Installation
 
-To get started using sgminer-x16r, head over [here](https://github.com/brian112358/avermore-miner/releases) and grab the latest (stable) release for Windows. Make sure to install the [Visual C++ Redistributables (x86) 2017](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads) if you don't have them already.
+To get started using Avermore, head over [here](https://github.com/brian112358/avermore-miner/releases) and grab the latest (stable) release for Windows. Make sure to install the [Visual C++ Redistributables (x86) 2017](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads) if you don't have them already.
 
 If you're on Linux, first try using the Linux release; if it doesn't work, then check out the [Building on Linux](https://github.com/brian112358/avermore-miner/wiki/Building-on-Linux) section to build it yourself!
 
@@ -36,6 +36,6 @@ export GPU_MAX_HEAP_SIZE=100
 
 Make sure to set the algorithm to `-k x16s` if you're planning on mining an x16s coin.
 
-If you're having trouble starting up sgminer with these scripts, check out the [Troubleshooting](https://github.com/brian112358/sgminer-x16r/wiki/Troubleshooting) section.
+If you're having trouble starting up sgminer with these scripts, check out the [Troubleshooting](https://github.com/brian112358/avermore-miner/wiki/Troubleshooting) section.
 
-Once you have a stable configuration, check out the [Optimizing Hashrate](https://github.com/brian112358/sgminer-x16r/wiki/Optimizing-Hashrate) section for tips and tricks to getting the most performance out of your rig!
+Once you have a stable configuration, check out the [Optimizing Hashrate](https://github.com/brian112358/avermore-miner/wiki/Optimizing-Hashrate) section for tips and tricks to getting the most performance out of your rig!
