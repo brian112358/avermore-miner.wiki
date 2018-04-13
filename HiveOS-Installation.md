@@ -8,3 +8,9 @@ rm /hive/sgminer/x16r/sgminer
 ln -s /hive/sgminer/x16r/avermore-1.0 /hive/sgminer/x16r/sgminer
 cp -R avermore-linux/kernel /hive/sgminer/x16r
 ```
+
+If this works, you can clean up the temporary files:
+```
+rm -r avermore-linux
+rm avermore-v1.0-linux.zip
+```
