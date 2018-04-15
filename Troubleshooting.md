@@ -14,7 +14,10 @@ Before you do anything else, add a `-L log.txt` argument to your startup command
 - You need to install the [MSVC 2017 x86 redistributables](https://support.microsoft.com/en-us/help/2977003/the-latest-supported-visual-c-downloads) if you don't have it installed.
 - Try changing the `set GPU_FORCE_64BIT_PTR=1` to `set GPU_FORCE_64BIT_PTR=0` or vice-versa in your run script.
 
-### All devices diabled, cannot mine!
+### All devices disabled, cannot mine!
+- Try setting the OpenCL platform to AMD by setting `--gpu-platform=N` to 1 or 2. This is often an issue if you have Nvidia or integrated graphics cards on the same machine.
+
+### Error -11 building program
 - Try setting the OpenCL platform to AMD by setting `--gpu-platform=N` to 1 or 2. This is often an issue if you have Nvidia or integrated graphics cards on the same machine.
 
 ### Hashrates are much lower than I'm expecting
