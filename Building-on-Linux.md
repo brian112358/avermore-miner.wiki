@@ -6,30 +6,22 @@ Go [here](https://developer.amd.com/amd-accelerated-parallel-processing-app-sdk/
 
 ### 1. Clone
   ```
-  git clone https://github.com/brian112358/sgminer-x16r
+  git clone https://github.com/brian112358/avermore-miner
   ```
 ### 2. Prepare for compilation
 
   * change dir to the cloned repository
   ```
-  cd sgminer-x16r
-  ```
-  * checkout the dev branch
-  ```
-  git checkout dev
+  cd avermore-miner
   ```
   * next steps are basically the same from the main README:
   ```
   git submodule update --init --recursive
   ./autogen.sh
-  CFLAGS="-O2 -Wall -march=native -I/opt/AMDAPPSDK-3.0/include" ./configure <options>
+  CFLAGS="-O2 -Wall -march=native -std=gnu99  -I/opt/AMDAPPSDK-3.0/include" ./configure <options>
   ```
   If you installed the AMD APP SDK somewhere else, just modify the path in the `CFLAGS` string.
 
-  Note: compiling does not work on gcc 7, so if you're on a system where the default gcc version is 7, make sure you have installed gcc 6 and specify so in your configure step:
-  ```
-  CFLAGS="-O2 -Wall -march=native" CC="/usr/bin/gcc-6"  ./configure
-  ```
 ### 3. Build it
   ```
   make -j3 (to use 3 threads, adjust depending on your cpu)
@@ -50,8 +42,11 @@ export GPU_SINGLE_ALLOC_PERCENT=100
 ADDRESS="your address"
 POOL="stratum+tcp://<pool.url>:<port>"
 PASSWORD="x"
-INTENSITY="19"
+XINTENSITY="512"
+THREADS="2"
 
-./sgminer -k x16r -o $POOL -u $ADDRESS -p $PASSWORD -I $INTENSITY
+./sgminer -k x16r -o $POOL -u $ADDRESS -p $PASSWORD -X $XINTENSITY --gpu-threads $THREADS
 ```
+Experiment with different values for --xintensity like 256, 384, etc
+
 Save it in a file, for instance `miner.sh`, make it executable (`chmod +x miner.sh`) and run it: `./miner.sh`
