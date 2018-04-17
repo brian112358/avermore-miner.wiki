@@ -19,7 +19,7 @@ set GPU_SINGLE_ALLOC_PERCENT=100
 set GPU_MAX_HEAP_SIZE=100
 
 :: Set the pool, username, and port here. All three arguments are required.
-sgminer.exe -k x16r -o stratum+tcp://pool.here:port -u user -p password -X 256
+sgminer.exe -k x16r -o stratum+tcp://pool.here:port -u user -p password -w 64 -X 256
 ```
 
 Linux example startup script:
@@ -31,7 +31,7 @@ export GPU_USE_SYNC_OBJECTS=1
 export GPU_MAX_ALLOC_PERCENT=100
 export GPU_SINGLE_ALLOC_PERCENT=100
 export GPU_MAX_HEAP_SIZE=100
-./sgminer -k x16r -o stratum+tcp://pool.here:port -u user -p password -X 256
+./sgminer -k x16r -o stratum+tcp://pool.here:port -u user -p password -w 64 -X 256
 ```
 
 Make sure to set the algorithm to `-k x16s` if you're planning on mining an x16s coin.
