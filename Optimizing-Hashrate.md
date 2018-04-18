@@ -1,35 +1,8 @@
-Once you get sgminer stable, there are a few things you can try to increase your hashrate. The best way to tune your system is by trial and error. Start from a stable configuration, and add these settings one by one; if at any point your system becomes unstable (or the setting doesn't help your hashrate), then revert to the previous best config. Keep on mind that the hashrate of x16r varies a lot based on the particular algo order of the current block; you'll want to let your miner sit for at least ten minutes to get a (very) rough hashrate estimate.
+Once you get Avermore stable, there are a few things you can try to increase your hashrate. The best way to tune your system is by trial and error. Start from a stable configuration, and add these settings one by one; if at any point your system becomes unstable (or the setting doesn't help your hashrate), then revert to the previous best config.
 
-Instead, you can add the `--benchmark` flag to the arguments to use a fixed algo order (running each algo once) so that hashrates are more stable. This is very useful for tuning settings to optimize your hashrate.
+Keep on mind that the hashrate of x16r varies a lot based on the particular algo order of the current block. In order to mitigate this effect when tuning your settings, you can add the `--benchmark` flag to your Avermore arguments. This will tell Avermore to use a fixed hash order (running each algo once) so that hashrates are more consistent. This is very useful for tuning settings to optimize your hashrate. Keep in mind that shares submitted in benchmark mode are invalid, so remove this flag once you're done tuning and are ready to mine.
 
-Before you try hand-tuning the parameters below, you can try using these scripts (which are different from the examples provided in the , then modifying the settings from there:
-
-## Starting configs
-
-Windows:
-```
-set GPU_FORCE_64BIT_PTR=0
-set GPU_USE_SYNC_OBJECTS=1
-set GPU_MAX_ALLOC_PERCENT=100
-set GPU_SINGLE_ALLOC_PERCENT=100
-set GPU_MAX_HEAP_SIZE=100
-
-:: Set the pool, username, and port here. All three arguments are required.
-sgminer.exe -k x16r -o stratum+tcp://pool.here:port -u user -p password -w 64 -g 2 -X 256
-```
-
-Linux:
-```
-#!/bin/bash
-export GPU_FORCE_64BIT_PTR=1
-export GPU_USE_SYNC_OBJECTS=1
-export GPU_MAX_ALLOC_PERCENT=100
-export GPU_SINGLE_ALLOC_PERCENT=100
-export GPU_MAX_HEAP_SIZE=100
-./sgminer -k x16r -o stratum+tcp://pool.here:port -u user -p password -w 64 -g 2 -X 256
-```
-
-## Settings to tune
+## Avermore settings
 
 ### Setting xIntensity
 
@@ -43,12 +16,16 @@ Adding `-g 2` to the `sgminer` line will tell Avermore to use two CPU threads pe
 
 Typically, setting worksize to be 64 is best (`-w 64`). However, you can try setting higher worksizes like `-w 128` or `-w 256`, which might work better for older cards.
 
+## Hardware settings
+
 ### Tweaking BIOS
 
 x16r and x16s use core a lot more than memory (i.e. opposite of ETH). Thus, if you've previously flashed an ETH BIOS tweak to your AMD card, you will want to revert to stock BIOS settings.
 
-Once you're at stock settings, you can try (slightly) increasing the core speed, and decreasing the memory speed.
+### Overclocking
 
-### Check your drivers
+x16r/x16s/xevan uses more core than memory. Thus, you can consider increasing core speed, while leaving memory at stock.
+
+### Drivers
 
 Some people have reported getting better hashrates on the [August 23 Blockchain](https://support.amd.com/en-us/kb-articles/Pages/Radeon-Software-Crimson-ReLive-Edition-Beta-for-Blockchain-Compute-Release-Notes.aspx) drivers over the regular gaming/video-optimized drivers. Consider testing them out if you haven't already.
