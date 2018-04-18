@@ -10,7 +10,7 @@ The very first setting you should try tuning is the xIntensity. You can do so by
 
 Adding `-g 2` to the `sgminer` line will tell Avermore to use two CPU threads per GPU. This may increase your hashrate if your CPU is powerful enough to handle `2 * NUM_GPUS` threads. You may need to lower the intensity to get this setting to work. Note that this method may not work for all systems; it can actually cause sgminer to crash or become unstable if your CPU cannot handle the extra threads.
 
-## Setting worksize
+### Setting worksize
 
 Typically, setting worksize to be 64 is best (`-w 64`). However, you can try setting higher worksizes like `-w 128` or `-w 256`, which might work better for older cards.
 
