@@ -2,7 +2,7 @@ Once you get sgminer stable, there are a few things you can try to increase your
 
 Instead, you can add the `--benchmark` flag to the arguments to use a fixed algo order (running each algo once) so that hashrates are more stable. This is very useful for tuning settings to optimize your hashrate.
 
-Before you try hand-tuning the parameters below, you can try using these scripts, then modifying the settings from there:
+Before you try hand-tuning the parameters below, you can try using these scripts (which are different from the examples provided in the , then modifying the settings from there:
 
 ## Starting configs
 
@@ -37,7 +37,7 @@ The very first setting you should try tuning is the xIntensity. You can do so by
 
 ### Multiple CPU Threads per GPU
 
-Adding `-g 2` to the `sgminer` line will tell Avermore to use two CPU threads per GPU. This may increase your hashrate if your CPU is powerful enough to handle `2 * NUM_GPUS` threads. You may need to lower the intensity to get this setting to work. Note that this method may not work for all systems; it can actually cause sgminer to crash or become unstable if your CPU cannot handle the extra threads.
+Adding `-g 2` to the `sgminer` line will tell Avermore to use two CPU threads per GPU. This may increase your hashrate since it allows two CPU threads to queue kernels in parallel. You may need to lower the xIntensity to get this setting to work. Note that Avermore does not currently support more than 13 mining threads, so if you have more than 6 GPUs you can individually choose add up to 13 threads manually using e.g. `-g 2,2,2,2,2,1,1,1` if you have 8 cards.
 
 ### Setting worksize
 
