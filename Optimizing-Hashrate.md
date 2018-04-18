@@ -29,6 +29,8 @@ export GPU_MAX_HEAP_SIZE=100
 ./sgminer -k x16r -o stratum+tcp://pool.here:port -u user -p password -w 64 -g 2 -X 256
 ```
 
+## Settings to tune
+
 ### Setting xIntensity
 
 The very first setting you should try tuning is the xIntensity. You can do so by changing the `-X 256` argument in the `sgminer` line of your `.bat` or `.sh` file. Typically, you want to increment the intensity slowly (by multiples of 64) until your hashrate no longer increases. Typically, the optimal intensity will be in the 128-1024 range. You can tell when the xIntensity is too high when the hashrate starts to fluctuate quickly even when in `--benchmark` mode.
