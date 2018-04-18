@@ -4,7 +4,7 @@ Instead, you can add the `--benchmark` flag to the arguments to use a fixed algo
 
 Before you try hand-tuning the parameters below, you can try using these scripts, then modifying the settings from there:
 
-## Starting point
+## Starting configs
 
 Windows:
 ```
