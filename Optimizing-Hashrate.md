@@ -2,6 +2,33 @@ Once you get sgminer stable, there are a few things you can try to increase your
 
 Instead, you can add the `--benchmark` flag to the arguments to use a fixed algo order (running each algo once) so that hashrates are more stable. This is very useful for tuning settings to optimize your hashrate.
 
+Before you try hand-tuning the parameters below, you can try using these scripts, then modifying the settings from there:
+
+## Starting point
+
+Windows:
+```
+set GPU_FORCE_64BIT_PTR=0
+set GPU_USE_SYNC_OBJECTS=1
+set GPU_MAX_ALLOC_PERCENT=100
+set GPU_SINGLE_ALLOC_PERCENT=100
+set GPU_MAX_HEAP_SIZE=100
+
+:: Set the pool, username, and port here. All three arguments are required.
+sgminer.exe -k x16r -o stratum+tcp://pool.here:port -u user -p password -w 64 -g 2 -X 256
+```
+
+Linux:
+```
+#!/bin/bash
+export GPU_FORCE_64BIT_PTR=1
+export GPU_USE_SYNC_OBJECTS=1
+export GPU_MAX_ALLOC_PERCENT=100
+export GPU_SINGLE_ALLOC_PERCENT=100
+export GPU_MAX_HEAP_SIZE=100
+./sgminer -k x16r -o stratum+tcp://pool.here:port -u user -p password -w 64 -g 2 -X 256
+```
+
 ### Setting xIntensity
 
 The very first setting you should try tuning is the xIntensity. You can do so by changing the `-X 256` argument in the `sgminer` line of your `.bat` or `.sh` file. Typically, you want to increment the intensity slowly (by multiples of 64) until your hashrate no longer increases. Typically, the optimal intensity will be in the 128-1024 range. You can tell when the xIntensity is too high when the hashrate starts to fluctuate quickly even when in `--benchmark` mode.
