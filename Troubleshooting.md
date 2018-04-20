@@ -24,6 +24,6 @@ Before you do anything else, add a `-L log.txt` argument to your startup command
 - Try playing around with the xIntensity value `-X=N`. Typically, an xIntensity of 128-1024 should be fine, but try lowering this value until you get something stable, then increasing it incrementally (in multiples of 64) 
  later to get better performance.
 
-### Linux error ./sgminer: error while loading shared libraries: libcurl.so.4: cannot open shared object file: No such file or directory.
+### Linux error `./sgminer: error while loading shared libraries: libcurl.so.4: cannot open shared object file: No such file or directory.`
 Install with:
-`sudo apt-get install libcurl4-openssl-dev libncurses5 `
+ `sudo apt-get install libcurl4-openssl-dev libncurses5 `
