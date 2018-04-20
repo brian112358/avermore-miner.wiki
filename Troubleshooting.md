@@ -26,5 +26,7 @@ Before you do anything else, add a `-L log.txt` argument to your startup command
 
 ### Linux error dependancy
 `./sgminer: error while loading shared libraries: libcurl.so.4: cannot open shared object file: No such file or directory.`
+
 Install with:
+
  `sudo apt-get install libcurl4-openssl-dev libncurses5 `
