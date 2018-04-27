@@ -1,6 +1,6 @@
 Avermore is on HiveOS, but sometimes it can take a few days for HiveOS to push the latest releases. If you'd like manually update Avermore to the latest release, you can follow this guide to do so.
 
-First, get the URL of the latest Avermore release going [here](https://github.com/brian112358/avermore-miner/releases) and copying the URL of the latest Linux release. We will use v1.2 as an example for this tutorial. If you're manually installing a different version, make sure to use the correct URL and version number in the listed commands.
+First, get the URL of the latest Avermore release by going [here](https://github.com/brian112358/avermore-miner/releases) and copying the URL of the latest Linux release. We will use v1.2 as an example for this tutorial. If you're manually installing a different version, make sure to use the correct URL and version number in the listed commands.
 
 On your HiveOS machine, run:
 
