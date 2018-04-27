@@ -7,7 +7,7 @@ On your HiveOS machine, run:
 ```
 wget -O avermore.zip https://github.com/brian112358/avermore-miner/releases/download/v1.2/avermore-v1.2-linux.zip
 unzip avermore.zip
-cp avermore-linux/sgminer /hive/sgminer/avermore/
+cp avermore-linux/sgminer /hive/sgminer/avermore/sgminer-avermore-1.2
 rm /hive/sgminer/avermore/sgminer
 ln -s /hive/sgminer/avermore/sgminer-avermore-1.2 /hive/sgminer/avermore/sgminer
 cp -R avermore-linux/kernel /hive/sgminer/avermore
