@@ -11,11 +11,6 @@ cp avermore-linux/sgminer /hive/sgminer/avermore/sgminer-avermore-1.2
 rm /hive/sgminer/avermore/sgminer
 ln -s /hive/sgminer/avermore/sgminer-avermore-1.2 /hive/sgminer/avermore/sgminer
 cp -R avermore-linux/kernel /hive/sgminer/avermore
-```
-
-You will also need to remove the old compiled OpenCL kernels to force Avermore to recompile the updated kernels:
-
-```
 rm /hive/sgminer/x16*.bin
 ```
 
