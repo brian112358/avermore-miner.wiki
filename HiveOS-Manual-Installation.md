@@ -1,15 +1,15 @@
 Avermore is on HiveOS, but sometimes it can take a few days for HiveOS to push the latest releases. If you'd like manually update Avermore to the latest release, you can follow this guide to do so.
 
-First, get the URL of the latest Avermore release by going [here](https://github.com/brian112358/avermore-miner/releases) and copying the URL of the latest Linux release. We will use v1.2 as an example for this tutorial. If you're manually installing a different version, make sure to use the correct URL and version number in the listed commands.
+First, get the URL of the latest Avermore release by going [here](https://github.com/brian112358/avermore-miner/releases) and copying the URL of the latest Linux release. We will use v1.3 as an example for this tutorial. If you're manually installing a different version, make sure to use the correct URL and version number in the listed commands.
 
 First, stop Avermore if it's running. Then, SSH into your HiveOS machine (or use the Rigs -> Linux Shell Execute feature in the GUI) and run:
 
 ```
-wget -O avermore.zip https://github.com/brian112358/avermore-miner/releases/download/v1.2/avermore-v1.2-linux.zip
+wget -O avermore.zip https://github.com/brian112358/avermore-miner/releases/download/v1.3/avermore-v1.3-linux.zip
 unzip avermore.zip
-cp avermore-linux/sgminer /hive/sgminer/avermore/sgminer-avermore-1.2
+cp avermore-linux/sgminer /hive/sgminer/avermore/sgminer-avermore-1.3
 rm /hive/sgminer/avermore/sgminer
-ln -s /hive/sgminer/avermore/sgminer-avermore-1.2 /hive/sgminer/avermore/sgminer
+ln -s /hive/sgminer/avermore/sgminer-avermore-1.3 /hive/sgminer/avermore/sgminer
 cp -R avermore-linux/kernel /hive/sgminer/avermore
 rm /hive/sgminer/x16*.bin
 ```
