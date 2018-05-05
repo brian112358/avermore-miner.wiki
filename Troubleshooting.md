@@ -23,6 +23,7 @@ Before you do anything else, add a `-L log.txt` argument to your startup command
 ### Hashrates are much lower than I'm expecting
 - Try playing around with the xIntensity value `-X=N`. Typically, an xIntensity of 128-1024 should be fine, but try lowering this value until you get something stable, then increasing it incrementally (in multiples of 64) 
  later to get better performance.
+- Try setting the OpenCL platform to AMD by setting `--gpu-platform=N` to 1 or 2. This is often an issue if you have Nvidia or integrated graphics cards on the same machine.
 
 ### Linux error dependancy
 `./sgminer: error while loading shared libraries: libcurl.so.4: cannot open shared object file: No such file or directory.`
