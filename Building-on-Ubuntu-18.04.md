@@ -1,6 +1,6 @@
-Steps:
-
 The good news about a newer system, is that there is no need for AMD SDK anymore! Things are getting simpler.
+
+Steps:
 
 ### 1. Install Ubuntu 18.04 and avermore-miner build dependencies
   ```
