@@ -52,8 +52,10 @@ https://support.amd.com/en-us/kb-articles/Pages/Radeon-Software-for-Linux-18.20-
   tar xf ~/Downloads/amdgpu-pro-18.20-579836.tar.xz
   cd ~/amdgpu-pro-18.20-579836
   ./amdgpu-pro-install
-  ./amdgpu-pro-install --opencl=legacy,pal # Research: I'm not sure if this step is REALLY required, without it, the sgminer can't find the GPU! Without this step, the sgminer binary will not point to `/opt/amdgpu-pro/lib/x86_64-linux-gnu/libOpenCL.so.1`
+  ./amdgpu-pro-install --opencl=legacy,pal
   ```
+
+Research: I'm not sure if the last step is REALLY required (`--opencl=legacy,pal`) but, without it, the sgminer can't find the GPU! Without this step, the sgminer binary will not point to `/opt/amdgpu-pro/lib/x86_64-linux-gnu/libOpenCL.so.1`.
 
 ### 
 
