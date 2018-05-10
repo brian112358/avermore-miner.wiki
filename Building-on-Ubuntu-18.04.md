@@ -57,6 +57,8 @@ https://support.amd.com/en-us/kb-articles/Pages/Radeon-Software-for-Linux-18.20-
 
 Research: I'm not sure if the last step is REALLY required (`--opencl=legacy,pal`) but, without it, the sgminer can't find the GPU! Without this step, the sgminer binary will not point to `/opt/amdgpu-pro/lib/x86_64-linux-gnu/libOpenCL.so.1`.
 
+After a reboot, you can see that now, the `ldd sgminer` will show that the OpenCL link now points to `/opt/amdgpu-pro/lib/x86_64-linux-gnu/libOpenCL.so.1`.
+
 ### 
 
 ### 6. Run it
@@ -81,15 +83,15 @@ THREADS="2"
 ```
 Experiment with different values for --xintensity like 256, 384, etc
 
-Run `ldd sgminer` to see that the OpenCL link now points to `/opt/amdgpu-pro/lib/x86_64-linux-gnu/libOpenCL.so.1`.
-
 Save it in a file, for instance `miner.sh`, make it executable (`chmod +x miner.sh`) and run it: `./miner.sh`
 
 
-NOTE: RADV vs AMDGPU vs AMDGPU-PRO vs AMDVLK and etc - research and test
+### Research and test more options about AMD drivers, open source drivers, Mesa, OpenCL, Vulkan and etc?
+
+RADV vs AMDGPU vs AMDGPU-PRO vs AMDVLK, some insight about this:
 
 https://www.phoronix.com/scan.php?page=article&item=radv-amdvlk-pro&num=2
 
-There is an package from AMD repository that calls `opencl-amdgpu-pro-dev` but I didn't managed to build sgminer using it.
+*NOTE: There is an package from AMD repository that calls `opencl-amdgpu-pro-dev` but I didn't managed to build sgminer using it.*
 
-FINAL NOTE: This is experimental and I don't know if this is the best way to build sgminer on Ubuntu 18.04.
+*FINAL NOTE: This is experimental and I don't know if this is the best way to build sgminer on Ubuntu 18.04.*
